@@ -270,7 +270,7 @@ export function createCNN({ grabROI, say, loadTF, deliver, anonymize }) {
     $('dlPhotos').disabled = lock || !total; $('dlAll').disabled = lock || !result || !total;
     $('exSummary').textContent = result
       ? `${result.names.length} 類，驗證準確率 ${pct(result.hist.val_acc.at(-1))}，目前共 ${total} 張照片。`
-      : total ? `目前共 ${total} 張照片。完成訓練後可匯出報告與模型。` : '拍攝或上傳照片後即可打包，完成訓練後可匯出報告與模型。';
+      : total ? `目前共 ${total} 張照片。完成訓練後可匯出報告與模型。` : '拍攝或上傳照片後即可下載，完成訓練後可匯出報告與模型。';
   }
   const note = (t) => { $('exNote').textContent = t; };
   // 每張照片都先檢查人臉並打馬賽克；檢查無法完成就整批不匯出
@@ -281,7 +281,7 @@ export function createCNN({ grabROI, say, loadTF, deliver, anonymize }) {
       const src = document.createElement('canvas'); src.width = src.height = P; src.getContext('2d', { willReadFrequently: true }).drawImage(photo, 0, 0);
       const r = await anonymize(src); if (r.faces || r.heads) masked++;
       files.push({ name: `${prefix}${folderName(i, c.name)}/${String(j + 1).padStart(3, '0')}.jpg`, data: await new Promise(q => r.canvas.toBlob(q, 'image/jpeg', .92)) });
-      if (++n % 3 === 0 || n === total) { note(`正在檢查人臉並打包 ${n} / ${total}`); $('exProgress').value = n / total; await new Promise(q => setTimeout(q)); }
+      if (++n % 3 === 0 || n === total) { note(`正在檢查人臉並準備下載 ${n} / ${total}`); $('exProgress').value = n / total; await new Promise(q => setTimeout(q)); }
     }
     return { files, n, masked };
   }
@@ -307,11 +307,11 @@ export function createCNN({ grabROI, say, loadTF, deliver, anonymize }) {
   }
   const maskNote = (p) => p.masked ? `其中 ${p.masked} 張有人，已遮臉` : '沒有偵測到人臉';
   $('dlReport').onclick = () => run(async () => { const f = `cnn-report-${stamp()}.html`; await deliver(f, new Blob([reportHTML(result)], { type: 'text/html' })); return `已匯出 ${f}，可用瀏覽器開啟或列印成 PDF。`; });
-  $('dlPhotos').onclick = () => run(async () => { note('正在準備人臉檢查'); const p = await photoFiles(), f = `cnn-photos-${stamp()}.zip`; await deliver(f, await zip(p.files)); return `已打包 ${p.n} 張照片，${maskNote(p)}。`; });
+  $('dlPhotos').onclick = () => run(async () => { note('正在準備人臉檢查'); const p = await photoFiles(), f = `cnn-photos-${stamp()}.zip`; await deliver(f, await zip(p.files)); return `已下載 ${p.n} 張照片，${maskNote(p)}。`; });
   $('dlModel').onclick = () => run(async () => { const f = `cnn-model-${stamp()}.zip`; await deliver(f, await zip(await modelFiles())); return `已匯出 ${f}（TensorFlow.js 格式）。`; });
   $('dlAll').onclick = () => run(async () => {
     note('正在準備人臉檢查'); const p = await photoFiles('photos/'), f = `cnn-all-${stamp()}.zip`;
-    await deliver(f, await zip([...infoFiles(), ...await modelFiles('model/'), ...p.files])); return `已打包報告、模型與 ${p.n} 張照片，${maskNote(p)}。`;
+    await deliver(f, await zip([...infoFiles(), ...await modelFiles('model/'), ...p.files])); return `已下載報告、模型與 ${p.n} 張照片，${maskNote(p)}。`;
   });
   const dlg = $('reportDlg'), host = $('reportHost').attachShadow({ mode: 'open' });
   $('viewReport').onclick = () => { host.innerHTML = `<style>${reportStyle}</style>${reportBody(result)}`; dlg.showModal(); dlg.scrollTop = 0; }; // 類別名稱已跳脫

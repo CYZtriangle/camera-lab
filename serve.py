@@ -9,7 +9,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 root = pathlib.Path(__file__).resolve().parent
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), functools.partial(Handler, directory=str(root)))
-print("即時影像實驗室：http://localhost:8000 （按 Ctrl+C 結束）")
+print("無人機即時影像實驗室：http://localhost:8000 （按 Ctrl+C 結束）")
 webbrowser.open("http://localhost:8000")
 try:
     server.serve_forever()

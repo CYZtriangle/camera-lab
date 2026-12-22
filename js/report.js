@@ -1,4 +1,4 @@
-// 訓練成果的匯出：HTML 報告、CSV 紀錄、ZIP 打包。不依賴外部套件。
+// 訓練成果的匯出：HTML 報告、CSV 紀錄、ZIP 下載。不依賴外部套件。
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const pct = (v) => (v * 100).toFixed(1) + '%';
 const safe = (s) => String(s).replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 40) || 'class';
@@ -30,7 +30,7 @@ export function reportBody(r) {
   const last = (k) => r.hist[k].at(-1), td = (v, n) => `<td${n ? ' class="n"' : ''}>${esc(v)}</td>`, q = (v) => v == null ? '無資料' : pct(v);
   const table = (head, rows, num) => `<div class="s"><table><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="n"' : ''}>${esc(h)}</th>`).join('')}</tr>${rows.map(x => `<tr>${x.map((v, i) => td(v, num.includes(i))).join('')}</tr>`).join('')}</table></div>`;
   const conf = `<div class="s"><table><tr><th>實際＼預測</th>${r.names.map(n => `<th>${esc(n)}</th>`).join('')}</tr>${r.confusion.map((row, i) => { const s = row.reduce((a, b) => a + b, 0) || 1; return `<tr><th>${esc(r.names[i])}</th>${row.map((v, j) => `<td style="${v ? `background:rgba(${i === j ? '0,133,74' : '216,36,28'},${(.15 + v / s * .35).toFixed(2)})` : ''}">${v}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
-  return `<div class="rp"><h1>CNN 訓練成果報告</h1><p class="m">${esc(r.date)}，由即時影像實驗室產生</p>
+  return `<div class="rp"><h1>CNN 訓練成果報告</h1><p class="m">${esc(r.date)}，由無人機即時影像實驗室產生</p>
 <div class="k"><div><b>${pct(last('val_acc'))}</b><span>驗證準確率</span></div><div><b>${last('val_loss').toFixed(3)}</b><span>驗證損失</span></div><div><b>${r.names.length}</b><span>類別</span></div><div><b>${r.photos.reduce((a, b) => a + b, 0)}</b><span>照片</span></div><div><b>${r.seconds.toFixed(1)} 秒</b><span>訓練耗時</span></div></div>
 <h2>各類別表現</h2>${table(['類別', '照片', '驗證張數', '召回率', '精確率'], perClass(r).map(c => [c.name, c.photos, c.val, q(c.recall), q(c.precision)]), [1, 2, 3, 4])}
 <p class="m">召回率：該類照片有多少被認對。精確率：被判為該類的結果有多少是對的。驗證張數少時，數字僅供參考。</p>

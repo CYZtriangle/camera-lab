@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>即時影像實驗室</title>
-<meta name="claude:search" content="即時影像實驗室：連接外接攝影機的網頁版電腦視覺工具，並排顯示原圖與處理後畫面。可做灰階、均衡化、卷積，偵測人臉、車牌、人數、手勢、顏色與物件，用食指空中畫圖，並現場拍攝或上傳照片訓練簡易 CNN 分類器，匯出訓練報告、模型與照片。白底黑字，配混凝土灰與安全黃。">
+<title>無人機即時影像實驗室</title>
+<meta name="claude:search" content="無人機即時影像實驗室：連接外接攝影機的網頁版電腦視覺工具，並排顯示原圖與處理後畫面。可做灰階、均衡化、卷積，偵測人臉、車牌、人數、手勢、顏色與物件，用食指空中畫圖，並現場拍攝或上傳照片訓練簡易 CNN 分類器，匯出訓練報告、模型與照片。白底黑字，配混凝土灰與安全黃。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f1f1ec);--soft:light-dark(#5b5b57,#b3b3ab);--slab:light-dark(#d8d8d4,#2b2b29);--card:light-dark(#fff,#222220);--line:light-dark(#c4c4bf,#454541);--hi:#ffe600}
@@ -39,7 +39,7 @@ figure{margin:0}figcaption{display:flex;justify-content:space-between;gap:8px;fo
 </style>
 <header>
   <div class="wrap">
-    <h1>即時影像實驗室</h1>
+    <h1>無人機即時影像實驗室</h1>
     <div class="row">
       <select id="cams" aria-label="選擇攝影機"><option value="">預設攝影機</option></select>
       <button type="button" class="btn main" id="start">啟動攝影機</button>
@@ -204,7 +204,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
         <h3>訓練照片</h3>
         <div id="classes" class="sheet" style="padding:0"></div>
         <div class="row"><button type="button" class="btn" id="addClass">新增類別</button></div>
-        <p class="soft">可一次選多張照片，或把照片拖到類別上；上傳的照片會取正中央的正方形。每類最多 200 張，只留在記憶體，關閉頁面就消失，需要保留請先打包下載。建議保留一個「背景」類別，否則空畫面也會被硬分到某一類。</p>
+        <p class="soft">可一次選多張照片，或把照片拖到類別上；上傳的照片會取正中央的正方形。每類最多 200 張，只留在記憶體，關閉頁面就消失，需要保留請先下載。建議保留一個「背景」類別，否則空畫面也會被硬分到某一類。</p>
       </div>
       <div class="sheet o3">
         <h3>即時辨識結果</h3>
@@ -236,7 +236,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
       <div class="sheet o5">
         <h3>匯出訓練成果</h3>
         <p id="exSummary"></p>
-        <div class="ex"><button type="button" class="btn" id="viewReport">查看報告</button><button type="button" class="btn" id="dlReport">下載報告</button><button type="button" class="btn" id="dlPhotos">打包所有照片</button><button type="button" class="btn" id="dlModel">下載模型</button><button type="button" class="btn main" id="dlAll">全部打包</button></div>
+        <div class="ex"><button type="button" class="btn" id="viewReport">查看報告</button><button type="button" class="btn" id="dlReport">下載報告</button><button type="button" class="btn" id="dlPhotos">下載所有照片</button><button type="button" class="btn" id="dlModel">下載模型</button><button type="button" class="btn main" id="dlAll">全部下載</button></div>
         <progress id="exProgress" max="1" value="0" hidden aria-label="匯出進度"></progress>
         <b id="exNote" role="status"></b>
         <p class="soft">照片依類別分資料夾，每張 320×320。匯出前會逐張檢查人臉並打上馬賽克，檢查失敗就不匯出。</p>
